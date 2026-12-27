@@ -1,0 +1,60 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no" />
+  <meta name="theme-color" content="#101716" />
+  <title>NEON COUNTY — Open City</title>
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='12' fill='%23101716'/%3E%3Cpath d='M14 48V16h9l18 20V16h9v32h-9L23 28v20z' fill='%23d9ff72'/%3E%3C/svg%3E" />
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=Space+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <main class="game-shell">
+    <canvas id="game" aria-label="Neon County open city game"></canvas>
+
+    <header class="topbar">
+      <div class="brand"><span class="brand-mark">N</span><div><strong>NEON COUNTY</strong><small>FREE ROAM · EST. 1998</small></div></div>
+      <div class="district"><span class="live-dot"></span><span id="districtName">DOWNTOWN</span><i> / </i><span id="clock">21:14</span></div>
+      <div class="top-right"><span class="weather">☼ &nbsp;CLEAR SKIES</span><button id="phoneButton" class="phone-trigger" title="Open phone (Tab)">▣ <span>PHONE</span><kbd>TAB</kbd></button></div>
+    </header>
+
+    <section class="left-stack">
+      <div class="profile panel">
+        <div class="avatar">J</div>
+        <div class="profile-copy"><strong>JAY MERCER</strong><span>LOCAL · LVL <b id="level">01</b></span></div>
+        <div class="cash"><small>AVAILABLE</small><strong id="cash">$2,450</strong></div>
+      </div>
+      <div class="wanted panel"><div class="wanted-label"><span>WANTED</span><span id="heatText">CLEAN</span></div><div class="stars" id="stars"><span>★</span><span>★</span><span>★</span><span>★</span><span>★</span></div><div class="heat-track"><i id="heatBar"></i></div></div>
+      <div class="objective panel"><div class="eyebrow"><span class="pulse"></span> YOUR NEXT MOVE</div><strong id="objectiveTitle">Make this city yours.</strong><p id="objectiveText">Explore downtown. Every marked doorway leads somewhere.</p><button id="objectiveButton">VIEW CITY MAP <span>↗</span></button></div>
+    </section>
+
+    <section class="right-stack">
+      <div class="minimap panel"><div class="mini-head"><span>NEON COUNTY</span><span class="map-coords" id="coords">NC / 01</span></div><canvas id="minimap" width="190" height="130"></canvas><div class="map-legend"><span><i class="legend-player"></i>YOU</span><span><i class="legend-job"></i>OPPORTUNITY</span></div></div>
+      <div id="nearbyCard" class="nearby panel hidden"><span class="nearby-icon">↗</span><div><small>NEARBY</small><strong id="nearbyName">CITIZENS BANK</strong></div><kbd>E</kbd></div>
+    </section>
+
+    <footer class="bottom-bar">
+      <div class="controls-hint"><span class="keycap">W A S D</span><span>MOVE</span><span class="hint-sep"></span><span class="keycap">E</span><span>INTERACT</span><span class="hint-sep"></span><span class="keycap">F</span><span>VEHICLE</span></div>
+      <div class="street-label"><span>⌖</span> <b id="streetName">SOUTH VERNON AVE</b></div>
+      <button class="sound-button" id="soundButton" title="Toggle sound">♫ <span>SOUND ON</span></button>
+    </footer>
+
+    <div class="toast" id="toast"></div>
+    <div id="actionPrompt" class="action-prompt hidden"><div class="action-ring"><span id="actionPercent">E</span></div><div><strong id="actionTitle">INTERACT</strong><small id="actionSub">HOLD TO BEGIN</small></div></div>
+
+    <div id="phoneOverlay" class="phone-overlay hidden" role="dialog" aria-modal="true" aria-label="Phone">
+      <div class="phone-frame"><div class="phone-notch"></div><div class="phone-status"><span>9:41</span><span>▮▮▮ &nbsp;◉</span></div><div class="phone-head"><div><small>NEON COUNTY</small><h2 id="phonePageTitle">CITY PHONE</h2></div><button id="closePhone">×</button></div><div id="phoneContent" class="phone-content"></div><div class="phone-nav"><button data-page="home" class="active">⌂<small>HOME</small></button><button data-page="map">⌖<small>MAP</small></button><button data-page="market">▣<small>MARKET</small></button><button data-page="jobs">↗<small>JOBS</small></button></div><div class="phone-homebar"></div></div>
+    </div>
+
+    <div id="interiorOverlay" class="interior-overlay hidden"><div class="interior-card panel"><div class="interior-top"><span id="interiorType">INTERIOR</span><button id="exitInterior">×</button></div><h2 id="interiorTitle">CITIZENS BANK</h2><p id="interiorDesc">A quiet branch in the heart of the city.</p><div id="interiorContent" class="interior-content"></div><div class="interior-footer"><span>PRESS <b>E</b> TO EXIT</span><span>NEON COUNTY · 01</span></div></div></div>
+
+    <div class="start-card panel" id="introCard"><div class="intro-tag"><span class="live-dot"></span> OPEN CITY SIMULATOR</div><h1>THE CITY<br>IS <em>YOURS.</em></h1><p>Find your way. Make your name.<br>Decide what kind of local legend you are.</p><button id="startButton" class="primary-button">STEP INTO THE CITY <span>→</span></button><div class="intro-foot"><span>W A S D &nbsp; TO MOVE</span><span>YOUR STORY STARTS HERE</span></div></div>
+
+    <div class="mobile-controls"><button data-control="up">▲</button><div><button data-control="left">◀</button><button data-control="down">▼</button><button data-control="right">▶</button></div><button id="mobileInteract">E</button></div>
+  </main>
+  <script src="game.js"></script>
+</body>
+</html>
